@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7f6"><meta name="description" content="珠を見て、動かし方を声に出して覚えるそろばん練習。">
+<title>そろばん指トレ</title>
+<style>
+:root{--ink:#153b3b;--muted:#526b6b;--teal:#137b70;--teal-dark:#086356;--line:#d9e7e3;--bg:#f3f7f6;--white:#fff;--orange:#a14b26}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.6;font-size:16px}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,label:focus-within{outline:3px solid #e9b248;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}.wrap{width:min(1060px,calc(100% - 40px));margin:auto}header{background:white;border-bottom:1px solid var(--line)}.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:82px;gap:14px}.brand{display:flex;align-items:center;gap:13px}.logo{width:45px;height:45px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border:3px solid var(--ink);background:#e3f1e9;border-radius:9px;position:relative;padding:5px}.logo:after{content:"";position:absolute;top:15px;left:0;right:0;height:3px;background:var(--ink)}.logo i{background:linear-gradient(to bottom,transparent 0 7px,var(--teal) 7px 13px,transparent 13px 16px,var(--teal) 16px 23px,transparent 23px);border-left:1px solid #7aaf9c;border-right:1px solid #7aaf9c}.brand h1{font-size:22px;line-height:1.25;margin:0;font-weight:850;letter-spacing:.025em}.brand-note,.header-note{font-size:13px;color:var(--muted);font-weight:600}.intro{margin:34px 0 23px}.intro h2{font-size:clamp(24px,4vw,34px);margin:0;font-weight:850;letter-spacing:-.025em;line-height:1.4}.intro p{margin:7px 0 0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:22px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 5px 18px #14372f0a}.practice-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:750;font-size:15px}.mini-score{color:var(--teal);font-size:14px}.progress-track{margin:12px 0 23px;background:#e7efed;height:8px;border-radius:20px;overflow:hidden}.progress-track>div{height:100%;background:var(--teal);width:0;transition:width .25s;border-radius:20px}#question h3{text-align:center;font-size:20px;letter-spacing:.04em;margin:3px 0 18px}.equation{display:flex;align-items:center;justify-content:center;gap:clamp(22px,5vw,45px);margin:0 auto;min-height:252px}.abacus-block{width:200px;max-width:55%;flex:0 1 200px}.abacus{height:230px;position:relative;background:#f2e5c8;border:9px solid #4c352b;border-radius:8px;box-shadow:0 5px 0 #2d211c,inset 0 0 10px #b59a73;overflow:hidden}.rods{position:absolute;inset:0;display:flex}.rod{position:relative;width:50%;height:100%;display:block}.rod:before{content:"";position:absolute;background:linear-gradient(90deg,#6f6552,#b7a682,#887751);width:4px;left:calc(50% - 2px);height:100%;top:0}.bar{position:absolute;top:64px;left:0;right:0;height:10px;background:#4c352b;box-shadow:0 2px 2px #21170d55;z-index:2}.bar:after{content:"";position:absolute;left:75%;transform:translate(-50%,-50%);top:50%;width:4px;height:4px;border-radius:50%;background:#eee0c8}.bead{position:absolute;left:50%;transform:translateX(-50%);width:76%;height:24px;clip-path:polygon(0 50%,20% 0,80% 0,100% 50%,80% 100%,20% 100%);background:linear-gradient(180deg,#e7b16a 0%,#bc753a 49%,#965828 51%,#bc7b42 100%);border:1px solid #8d5930;transition:top .15s;box-shadow:inset 0 1px 2px #fff9}.bead.active{background:linear-gradient(180deg,#f5bf75 0%,#cd8544 49%,#9d592a 51%,#c17b36 100%)}.place-labels{display:grid;grid-template-columns:1fr 1fr;color:var(--muted);text-align:center;font-size:12px;line-height:1.6;padding-top:9px;font-weight:650}.number-hint{text-align:center;font-size:17px;font-weight:800}.addend{font-size:clamp(42px,8vw,78px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.06em}.recall{display:flex;align-items:center;justify-content:center;gap:8px;min-height:75px;margin:12px 0;color:var(--muted);font-size:15px;font-weight:650}.recall p{margin:0}.speak-icon{font-weight:900;color:var(--teal);font-size:15px}.primary,.secondary{border-radius:12px;padding:14px 18px;font-weight:800;min-height:54px;border:1px solid transparent;transition:background .15s,transform .15s;line-height:1.35}.primary{width:100%;background:var(--teal);color:#fff;box-shadow:0 3px 0 #0a544c}.primary:hover{background:var(--teal-dark)}.primary:active,.secondary:active{transform:translateY(2px)}.secondary{background:white;border-color:#a9c9c2;color:var(--teal-dark)}.secondary:hover{background:#edf7f4}.full{width:100%}.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}.retry{border-color:#d8b59e;color:#934622}.retry:hover{background:#fff4ed}.answer{border:1px solid #a6d3be;background:#eaf7ee;border-radius:14px;padding:14px 17px;margin:17px 0}.answer-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.pill{background:#d2ecde;color:#245d45;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:750}.audio{color:var(--teal-dark);background:white;border:1px solid #a6d3be;border-radius:8px;font-size:13px;padding:5px 9px;font-weight:700}.answer-label{font-size:13px;color:#476c55;font-weight:700;margin:10px 0 0}.answer-text{font-weight:850;color:#195f3d;text-align:center;font-size:clamp(20px,4vw,28px);margin:5px 0 10px;line-height:1.5;overflow-wrap:anywhere}.answer-bottom{display:flex;justify-content:space-between;color:#526b58;font-size:13px;font-weight:600;gap:10px}.keyhint{font-size:12px;text-align:center;color:#728583;margin:14px 0 0}.settings h2{margin:0 0 17px;font-size:20px}.settings fieldset{padding:0;border:0;margin:0 0 19px;min-width:0}.settings legend{font-weight:750;font-size:14px;margin-bottom:8px}.choices{display:grid;gap:7px}.three{grid-template-columns:repeat(3,1fr)}.type-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices label{position:relative;cursor:pointer;display:flex;min-width:0;align-items:stretch;border-radius:9px}.choices input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.choices span{display:flex;align-items:center;justify-content:center;width:100%;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--muted);font-size:13px;font-weight:700;padding:8px 4px;line-height:1.3}.choices input:checked+span{background:#dff4ec;color:#09634f;border-color:#32a086;box-shadow:inset 0 0 0 1px #32a086}.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;font-weight:700;font-size:14px;margin-bottom:21px;cursor:pointer}.toggle input{position:absolute;right:0;width:46px;height:26px;opacity:0;cursor:pointer}.switch{width:46px;height:26px;border-radius:30px;background:#c9d6d3;position:relative;flex-shrink:0}.switch:after{content:"";width:20px;height:20px;position:absolute;top:3px;left:3px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .15s}.toggle input:checked+.switch{background:var(--teal)}.toggle input:checked+.switch:after{transform:translateX(20px)}.start{font-size:15px}.text-button{border:0;background:transparent;color:var(--muted);text-decoration:underline;display:block;margin:15px auto 0;font-size:13px}.how{border-top:1px solid var(--line);margin-top:30px;padding:22px 0}.how h2{font-size:17px;margin:0 0 15px}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-grid>div{display:flex;align-items:center;gap:12px}.step{display:grid;place-items:center;width:37px;height:37px;background:#dbebe6;color:var(--teal-dark);font-size:17px;font-weight:850;border-radius:50%;flex-shrink:0}.how strong{font-size:15px}.how p{margin:2px 0 0;color:var(--muted);font-size:13px}footer{font-size:12px;color:#6b817d;text-align:center;padding:10px 0 22px}#summary{text-align:center}.summary-visual{color:var(--teal);font-weight:800;font-size:15px;margin-top:22px}#summary h3{margin:6px 0;font-size:23px}.summary-score{font-size:44px;font-weight:850;letter-spacing:-.04em;color:var(--teal)}#summaryMessage{color:var(--muted);font-size:15px}.missed-row{display:flex;text-align:left;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}.missed-row b{min-width:76px;white-space:nowrap}.missed-row span{color:var(--muted)}#missedList{max-height:240px;overflow:auto;margin:10px 0 20px}#restart{margin-top:12px}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.header-inner{min-height:68px}.brand h1{font-size:20px}.brand-note{font-size:11px}.header-note{display:none}.logo{width:40px;height:40px}.intro{margin:19px 0 16px}.intro h2{font-size:25px}.intro p{font-size:14px}.layout{grid-template-columns:1fr;gap:16px}.card{padding:18px;border-radius:16px}.practice-top{font-size:14px}.progress-track{margin-bottom:16px}.equation{min-height:240px}.abacus-block{width:176px;flex-basis:176px}.answer-text{font-size:23px}.how-grid{grid-template-columns:1fr;gap:15px}.keyhint{display:none}.recall{min-height:56px;margin:8px 0}.settings{padding:20px}.choices span{font-size:14px;min-height:44px}.how{margin-top:21px}.practice{scroll-margin-top:12px}}
+@media(max-width:350px){.wrap{width:calc(100% - 18px)}.card{padding:13px}.equation{gap:15px}.addend{font-size:44px}.answer-text{font-size:20px}.grade{gap:7px}.grade button{padding:12px 6px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap header-inner"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>そろばん指トレ</h1><span class="brand-note">のびしろSCHOOL</span></div></div><span class="header-note">運珠のれんしゅう</span></div></header>
+<main class="wrap">
+  <div class="intro"><h2>珠を見て、声に出そう。</h2><p>計算の答えではなく、珠の動かし方を答える練習です。</p></div>
+  <div class="layout">
+    <section class="practice card" aria-label="問題">
+      <div class="practice-top"><span id="progressText" class="progress-label">第1問 / 10問</span><span class="mini-score" id="scoreText">できた 0問</span></div>
+      <div class="progress-track" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="progressBar"></div></div>
+      <div id="question">
+        <h3>どうやって動かす？</h3>
+        <div class="equation">
+          <div class="abacus-block">
+            <div class="abacus" id="abacus" aria-label="そろばんの珠の状態">
+              <div class="rail"></div><div class="rods" id="rods"></div><div class="bar"></div>
+            </div>
+            <div class="place-labels"><span>十の位</span><span>一の位</span></div>
+            <div class="number-hint" id="numberHint" hidden></div>
+          </div>
+          <strong id="addend" class="addend">＋8</strong>
+        </div>
+        <div id="recall" class="recall"><span class="speak-icon" aria-hidden="true">◖))</span><p>声に出してから、答えを見よう！</p></div>
+        <div id="answer" class="answer" hidden aria-live="polite">
+          <div class="answer-top"><span id="category" class="pill"></span><button class="audio" id="audio" type="button" aria-label="動かし方を読み上げる">◖)) 読み上げ</button></div>
+          <p class="answer-label">珠の動かし方</p><p id="answerText" class="answer-text"></p>
+          <div class="answer-bottom"><span id="equationText"></span><span id="timeText"></span></div>
+        </div>
+        <button id="reveal" class="primary">答えを見る</button>
+        <div class="grade" id="grade" hidden><button id="wrong" class="secondary retry">もう一度練習</button><button id="right" class="primary good">できた！</button></div>
+        <p class="keyhint" id="keyhint">スペースキーでも答えを見られます</p>
+      </div>
+      <div id="summary" hidden aria-live="polite">
+        <div class="summary-visual">おつかれさま！</div>
+        <h3>練習結果</h3>
+        <div class="summary-score" id="summaryScore"></div>
+        <p id="summaryMessage"></p>
+        <div id="missedList"></div>
+        <button class="primary" id="review">苦手な問題をもう一度</button>
+        <button class="secondary full" id="restart">新しい問題で練習する</button>
+      </div>
+    </section>
+    <aside class="settings card">
+      <h2>練習の設定</h2>
+      <fieldset><legend>計算の種類</legend><div class="choices three" id="operations">
+        <label><input type="radio" name="operation" value="all" checked><span>両方</span></label>
+        <label><input type="radio" name="operation" value="plus"><span>足し算</span></label>
+        <label><input type="radio" name="operation" value="minus"><span>引き算</span></label>
+      </div></fieldset>
+      <fieldset><legend>運珠の種類</legend><div class="choices type-choices" id="types">
+        <label><input type="radio" name="type" value="complements" checked><span>補数ミックス</span></label>
+        <label><input type="radio" name="type" value="five"><span>5の補数</span></label>
+        <label><input type="radio" name="type" value="ten"><span>10の補数</span></label>
+        <label><input type="radio" name="type" value="combined"><span>5と10の組み合わせ</span></label>
+        <label><input type="radio" name="type" value="direct"><span>直接の操作</span></label>
+        <label><input type="radio" name="type" value="all"><span>すべて</span></label>
+      </div></fieldset>
+      <fieldset><legend>問題数</legend><div class="choices three"><label><input type="radio" name="count" value="10" checked><span>10問</span></label><label><input type="radio" name="count" value="20"><span>20問</span></label><label><input type="radio" name="count" value="Infinity"><span>無限</span></label></div></fieldset>
+      <label class="toggle"><span>最初の数字を表示</span><input type="checkbox" id="hint"><span class="switch" aria-hidden="true"></span></label>
+      <button class="secondary full start" id="start">この条件でスタート</button>
+      <button class="text-button" id="finish" hidden>練習を終える</button>
+    </aside>
+  </div>
+  <section class="how"><h2>練習のしかた</h2><div class="how-grid"><div><span class="step">1</span><div><strong>見る</strong><p>珠の状態と数字を見る</p></div></div><div><span class="step">2</span><div><strong>声に出す</strong><p>「3入れて、5取って、10」</p></div></div><div><span class="step">3</span><div><strong>答え合わせ</strong><p>できたか自分でチェック</p></div></div></div></section>
+</main>
+<footer class="wrap">のびしろSCHOOL　そろばん学習教材</footer>
+<script>
+(function(root){
+'use strict';
+// A direct operation changes the five-bead and one-beads in the same direction.
+// If they must move opposite ways, the teaching order depends on the operation.
+function localMoves(from,to){
+  if(from===to) return [];
+  const five=(Math.floor(to/5)-Math.floor(from/5))*5;
+  const ones=(to%5)-(from%5);
+  if(five&&ones&&Math.sign(five)!==Math.sign(ones))return [ones,five];
+  return [to-from];
+}
+function makeQuestion(digit,amount,sign){
+  const borrow=sign===-1 && digit<amount;
+  const carry=sign===1 && digit+amount>=10;
+  const start=digit+(borrow?10:0);
+  const end=start+sign*amount;
+  const moves=localMoves(digit,end%10);
+  const category=(carry||borrow)?(moves.length>1?'combined':'ten'):(moves.length>1?'five':'direct');
+  if(carry) moves.push(10);
+  if(category==='five' && sign===1) moves.reverse();
+  if(borrow && category==='combined') moves.reverse();
+  if(borrow) moves.unshift(-10);
+  return {id:digit+':'+sign+':'+amount,start,end,amount,sign,moves,category};
+}
+function describeMove(n,last){
+  if(n===10) return '10';
+  return Math.abs(n)+(n>0?(last?'入れる':'入れて'):(last?'取る':'取って'));
+}
+function describe(q){
+  if(q.category==='five' && q.sign===1) return '5を入れて、'+(-q.moves[1])+'取る';
+  if(q.category==='ten' && q.sign===-1) return '10取って、'+q.moves[1];
+  return q.moves.map((n,i)=>describeMove(n,i===q.moves.length-1)).join('、')}
+const questions=[];
+for(const sign of [1,-1])for(let i=0;i<10;i++)for(let n=1;n<=9;n++)questions.push(makeQuestion(i,n,sign));
+function filter(op,type){return questions.filter(q=>(op==='all'||(op==='plus'?q.sign===1:q.sign===-1))&&(type==='all'||(type==='complements'?q.category!=='direct':q.category===type)))}
+const engine={localMoves,makeQuestion,describe,questions,filter};
+if(typeof module!=='undefined'&&module.exports)module.exports=engine;
+else root.SorobanEngine=engine;
+})(typeof window==='undefined'?globalThis:window);
+</script><script>
+'use strict';
+const engine=window.SorobanEngine;
+const $=id=>document.getElementById(id);
+const labels={direct:'直接の操作',five:'5の補数',ten:'10の補数',combined:'5と10の組み合わせ'};
+let pool=[],queue=[],position=0,goal=10,attempts=[],current=null,revealed=false,startedAt=0,elapsed=0,reviewing=false;
+function choice(name){return document.querySelector('input[name="'+name+'"]:checked').value}
+function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeQueue(source,n,first){
+  let out=[];
+  if(n===Infinity)n=source.length;
+  while(out.length<n){
+    let next=shuffle(source);
+    if(!out.length&&first&&next.includes(first))next=[first,...next.filter(q=>q!==first)];
+    if(out.length&&next.length>1&&next[0]===out.at(-1))[next[0],next[1]]=[next[1],next[0]];
+    out.push(...next);
+  }
+  return out.slice(0,n);
+}
+function renderAbacus(value){
+  const rods=$('rods');rods.replaceChildren();
+  [Math.floor(value/10),value%10].forEach(v=>{
+    const rod=document.createElement('div');rod.className='rod';
+    const upper=document.createElement('div');upper.className='bead'+(v>=5?' active':'');
+    upper.style.top=(v>=5?40:4)+'px';rod.append(upper);
+    for(let i=0;i<4;i++){
+      const bead=document.createElement('div'),active=i<v%5;
+      bead.className='bead'+(active?' active':'');
+      // Four 24px beads stack against the bar (active) or the lower frame (inactive).
+      bead.style.top=(active?74+i*24:116+i*24)+'px';rod.append(bead);
+    }
+    rods.append(rod);
+  });
+  $('abacus').setAttribute('aria-label','そろばん：十の位 '+Math.floor(value/10)+'、一の位 '+value%10);
+  $('numberHint').textContent=value;
+  $('numberHint').hidden=!$('hint').checked;
+}
+function updateProgress(){
+  const good=attempts.filter(a=>a.ok).length;
+  $('progressText').textContent=(reviewing?'復習・':'')+'第'+(position+1)+'問'+(goal===Infinity?' / 無限':' / '+goal+'問');
+  $('scoreText').textContent='できた '+good+'問';
+  $('progressBar').style.width=(goal===Infinity?100:100*Math.min(position,goal)/goal)+'%';
+  const track=document.querySelector('.progress-track');
+  track.setAttribute('aria-valuenow',position);
+  if(goal===Infinity){track.removeAttribute('aria-valuemax');track.setAttribute('aria-valuetext',position+'問終了')}else{track.setAttribute('aria-valuemax',goal);track.removeAttribute('aria-valuetext')}
+  $('finish').hidden=goal!==Infinity;
+}
+function showQuestion(){
+  if(goal!==Infinity&&position>=goal){showSummary();return}
+  if(position>=queue.length)queue.push(...makeQueue(pool,Infinity,undefined));
+  current=queue[position];revealed=false;startedAt=performance.now();
+  $('summary').hidden=true;$('question').hidden=false;
+  $('answer').hidden=true;$('grade').hidden=true;$('recall').hidden=false;$('reveal').hidden=false;
+  $('keyhint').textContent='スペースキーでも答えを見られます';
+  $('addend').textContent=(current.sign===1?'＋':'−')+current.amount;
+  renderAbacus(current.start);updateProgress();
+}
+function begin(source,n,first=null,isReview=false){
+  if(!source.length)return;
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  pool=source;goal=n;queue=makeQueue(source,n,first);position=0;attempts=[];reviewing=isReview;showQuestion();
+}
+function startFromSettings(first=null){
+  begin(engine.filter(choice('operation'),choice('type')),Number(choice('count')),first);
+}
+function reveal(){
+  if(revealed||$('question').hidden)return;
+  revealed=true;elapsed=(performance.now()-startedAt)/1000;
+  $('answerText').textContent=engine.describe(current);
+  $('category').textContent=labels[current.category];
+  $('equationText').textContent=current.start+' '+(current.sign===1?'＋':'−')+' '+current.amount+' ＝ '+current.end;
+  $('timeText').textContent='回答まで '+elapsed.toFixed(1)+'秒';
+  $('answer').hidden=false;$('grade').hidden=false;$('recall').hidden=true;$('reveal').hidden=true;
+  $('keyhint').textContent='1 キー：もう一度　／　2 キー：できた';
+}
+function mark(ok){
+  if(!revealed||$('question').hidden)return;
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  attempts.push({q:current,ok,elapsed});position++;showQuestion();
+}
+function showSummary(){
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  $('question').hidden=true;$('summary').hidden=false;$('finish').hidden=true;
+  const good=attempts.filter(x=>x.ok).length;
+  $('progressText').textContent='練習終了';$('scoreText').textContent='できた '+good+'問';$('progressBar').style.width='100%';
+  $('summaryScore').textContent=good+' / '+attempts.length+'問';
+  const missed=[...new Map(attempts.filter(x=>!x.ok).map(x=>[x.q.id,x.q])).values()];
+  $('summaryMessage').textContent=attempts.length===0?'次の練習をはじめよう。':missed.length?'苦手な動かし方をもう一度声に出してみよう！':'ぜんぶできたね！次の問題にもチャレンジしよう。';
+  const list=$('missedList');list.replaceChildren();
+  missed.forEach(q=>{const row=document.createElement('div');row.className='missed-row';const b=document.createElement('b');b.textContent=q.start+(q.sign===1?' ＋ ':' − ')+q.amount;const s=document.createElement('span');s.textContent=engine.describe(q);row.append(b,s);list.append(row)});
+  $('review').hidden=!missed.length;$('review').onclick=()=>begin(missed,missed.length,null,true);
+}
+$('reveal').onclick=reveal;$('wrong').onclick=()=>mark(false);$('right').onclick=()=>mark(true);
+$('start').onclick=()=>{startFromSettings();document.querySelector('.practice').scrollIntoView({behavior:'smooth',block:'start'})};
+$('restart').onclick=()=>startFromSettings();$('finish').onclick=showSummary;
+$('hint').onchange=()=>{$('numberHint').hidden=!$('hint').checked};
+$('audio').hidden=!("speechSynthesis" in window);
+$('audio').onclick=()=>{if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(engine.describe(current));u.lang='ja-JP';u.rate=.82;window.speechSynthesis.speak(u)};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||$('question').hidden||['INPUT','BUTTON','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+  if(e.code==='Space'&&!revealed){e.preventDefault();reveal()}
+  if(revealed&&e.key==='1')mark(false);
+  if(revealed&&e.key==='2')mark(true);
+});
+startFromSettings(engine.questions.find(q=>q.start===5&&q.amount===8&&q.sign===1));
+</script>
+</body></html>
